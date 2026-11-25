@@ -23,3 +23,9 @@ htmlcov/
 
 # macOS
 .DS_Store
+
+# VS Code settings
+.vscode/
+
+# Temporary database test
+test_db.py
