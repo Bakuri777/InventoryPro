@@ -29,3 +29,6 @@ htmlcov/
 
 # Temporary database test
 test_db.py
+
+#Testing security
+test_security.py
