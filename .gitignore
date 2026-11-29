@@ -18,9 +18,6 @@ __pycache__/
 .coverage
 htmlcov/
 
-# IDE
-.vscode/
-
 # macOS
 .DS_Store
 
@@ -32,3 +29,6 @@ test_db.py
 
 #Testing security
 test_security.py
+
+#---- I tested movements with this file----
+test_data.py
