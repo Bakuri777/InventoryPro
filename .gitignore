@@ -32,3 +32,6 @@ test_security.py
 
 #---- I tested movements with this file----
 test_data.py
+
+# ----- I tested to promote user to Admin for endpoint testing-----
+make_admin.py
