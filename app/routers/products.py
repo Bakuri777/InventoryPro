@@ -16,6 +16,10 @@ from app.dependencies.auth import (
     require_admin
 )
 
+from app.schemas.product import ProductCreate, ProductUpdate, ProductResponse
+from app.schemas.stock_movement import StockMovementResponse
+
+
 router = APIRouter(
     prefix="/products",
     tags=["Products"]
@@ -146,6 +150,35 @@ def get_product(
 
     return product
 
+# ----- Get movement history for a specific product -----
+@router.get(
+    "/{product_id}/movements",
+    response_model=list[StockMovementResponse]
+)
+def get_product_movements(
+    product_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_active_user)
+):
+    # Check that the product exists
+    product = db.query(Product).filter(
+        Product.id == product_id
+    ).first()
+
+    if not product:
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found"
+        )
+
+    # Retrieve all movements belonging to this product
+    movements = db.query(StockMovement).filter(
+        StockMovement.product_id == product_id
+    ).order_by(
+        StockMovement.created_at.desc()
+    ).all()
+
+    return movements
 
 
 # -----Create product-----
